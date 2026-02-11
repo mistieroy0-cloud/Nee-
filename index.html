@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Time Pass - Official</title>
+    
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlRpbWUgUGFzcyIsCiAgInNob3J0X25hbWUiIjogIlRpbWVQYXNzIiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMDc1ZTU0IiwKICAidGhlbWVfY29sb3IiOiAiIzA3NWU1NCJ9">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <style>
+        body { background-color: #ffffff; font-family: 'Helvetica Neue', sans-serif; }
+        .wa-header { background-color: #075e54; color: white; }
+        .hidden { display: none !important; }
+        .chat-area { background-color: #e5ddd5; background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); }
+        .avatar-circle { background: linear-gradient(135deg, #128c7e, #075e54); border: 2px solid #fff; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <div id="login" class="fixed inset-0 wa-header z-[1000] flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-6 shadow-2xl">
+            <span class="text-[#075e54] text-3xl font-black italic">TP</span>
+        </div>
+        <h1 class="text-4xl font-black text-white mb-8 italic">Time Pass</h1>
+        <input type="text" id="username" placeholder="আপনার নাম লিখুন" class="w-full max-w-xs p-4 rounded-xl mb-4 text-black outline-none border-none text-center font-bold">
+        <button onclick="loginUser()" class="w-full max-w-xs bg-[#25d366] text-white py-4 rounded-xl font-bold text-xl shadow-xl">প্রবেশ করুন</button>
+        <button onclick="openAdmin()" class="mt-20 opacity-20 text-[10px] text-white">ADMIN CONSOLE</button>
+    </div>
+
+    <div id="app" class="hidden flex flex-col h-screen">
+        <header class="wa-header p-5 flex justify-between items-center shadow-lg">
+            <h1 class="text-xl font-bold italic">Time Pass</h1>
+            <div class="flex items-center space-x-3">
+                <span id="timer" class="text-[10px] bg-white/20 px-2 py-1 rounded-full font-bold text-yellow-300"></span>
+                <button onclick="showPay()" class="bg-yellow-500 text-black px-3 py-1 rounded-lg text-[10px] font-bold">RECHARGE</button>
+            </div>
+        </header>
+        <div id="userList" class="flex-1 overflow-y-auto bg-white"></div>
+    </div>
+
+    <div id="admin" class="hidden fixed inset-0 bg-white z-[99999]
